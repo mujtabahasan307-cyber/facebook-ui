@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook Dashboard | Home</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- General Styles --- */
+        body {
+            background-color: #f0f2f5;
+            overflow-x: hidden;
+        }
+
+        /* --- Custom Navbar --- */
+        .fb-navbar {
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            height: 56px;
+            z-index: 1050;
+        }
+        .fb-logo {
+            color: #1877f2;
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .search-box {
+            background-color: #f0f2f5;
+            border-radius: 50px;
+            padding: 5px 15px;
+            border: none;
+        }
+
+        /* --- Sidebar Fixed Layout --- */
+        .sidebar-left {
+            position: fixed;
+            top: 56px;
+            left: 0;
+            width: 280px;
+            height: calc(100vh - 56px);
+            padding: 15px;
+            overflow-y: auto;
+        }
+
+        .sidebar-right {
+            position: fixed;
+            top: 56px;
+            right: 0;
+            width: 280px;
+            height: calc(100vh - 56px);
+            padding: 15px;
+            overflow-y: auto;
+        }
+
+        .main-feed {
+            margin-top: 20px;
+            margin-left: 300px; /* Space for left sidebar */
+            margin-right: 300px; /* Space for right sidebar */
+        }
+
+        /* --- Cards Styling --- */
+        .fb-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .user-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #ddd;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .nav-link-custom {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            color: #050505;
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 8px;
+        }
+        .nav-link-custom:hover {
+            background-color: #e4e6eb;
+        }
+        .nav-link-custom i {
+            font-size: 24px;
+            margin-right: 12px;
+        }
+
+        /* --- Interaction Buttons --- */
+        .action-container {
+            display: flex;
+            border-top: 1px solid #ddd;
+            margin-top: 10px;
+            padding-top: 5px;
+        }
+        .action-btn {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            color: #65676b;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .action-btn:hover {
+            background-color: #f2f2f2;
+        }
+
+        /* --- Responsive Queries --- */
+        @media (max-width: 1100px) {
+            .sidebar-right { display: none; }
+            .main-feed { margin-right: 20px; }
+        }
+
+        @media (max-width: 900px) {
+            .sidebar-left { display: none; }
+            .main-feed { margin-left: 20px; margin-right: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar fb-navbar sticky-top">
+        <div class="container-fluid px-3">
+            <div class="d-flex align-items-center">
+                <a href="#" class="fb-logo">facebook</a>
+                <input type="text" class="search-box ms-2 d-none d-md-block" placeholder="Search Facebook">
+            </div>
+            <div class="d-flex align-items-center">
+                <div class="rounded-circle bg-light p-2 mx-1"><i class="fas fa-plus"></i></div>
+                <div class="rounded-circle bg-light p-2 mx-1"><i class="fab fa-facebook-messenger"></i></div>
+                <div class="rounded-circle bg-light p-2 mx-1"><i class="fas fa-bell"></i></div>
+                <a href="index.html" class="btn btn-outline-danger btn-sm ms-2 rounded-pill">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="sidebar-left">
+        <a href="#" class="nav-link-custom"><i class="fas fa-user-circle text-primary"></i> Your Name</a>
+        <a href="#" class="nav-link-custom"><i class="fas fa-user-friends text-info"></i> Friends</a>
+        <a href="#" class="nav-link-custom"><i class="fas fa-users text-primary"></i> Groups</a>
+        <a href="#" class="nav-link-custom"><i class="fas fa-store text-danger"></i> Marketplace</a>
+        <a href="#" class="nav-link-custom"><i class="fas fa-tv text-primary"></i> Watch</a>
+        <a href="#" class="nav-link-custom"><i class="fas fa-history text-info"></i> Memories</a>
+    </div>
+
+    <div class="main-feed container">
+        <div class="row justify-content-center">
+            <div class="col-md-11">
+                
+                <div class="fb-card">
+                    <div class="d-flex align-items-center">
+                        <div class="user-img me-2"></div>
+                        <input type="text" class="form-control rounded-pill bg-light border-0 py-2" placeholder="What's on your mind?">
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between text-center px-4">
+                        <span class="text-danger"><i class="fas fa-video me-1"></i> Live</span>
+                        <span class="text-success"><i class="fas fa-images me-1"></i> Photo</span>
+                        <span class="text-warning"><i class="fas fa-smile me-1"></i> Feeling</span>
+                    </div>
+                </div>
+
+                <div class="fb-card">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="user-img me-2 bg-primary"></div>
+                        <div>
+                            <h6 class="mb-0">Learning Hub</h6>
+                            <small class="text-muted">3 hours ago • <i class="fas fa-globe-americas"></i></small>
+                        </div>
+                    </div>
+                    <p>Subhaye dosto! Aaj humne Bootstrap se Facebook ka Dashboard finalize kar liya hai. 🚀🔥</p>
+                    <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?auto=format&fit=crop&w=800&q=80" class="img-fluid rounded mb-2 w-100">
+                    
+                    <div class="d-flex justify-content-between text-muted small px-1">
+                        <span><i class="fas fa-thumbs-up text-primary"></i> 45 Likes</span>
+                        <span>12 Comments • 2 Shares</span>
+                    </div>
+                    
+                    <div class="action-container">
+                        <div class="action-btn"><i class="far fa-thumbs-up"></i> Like</div>
+                        <div class="action-btn"><i class="far fa-comment"></i> Comment</div>
+                        <div class="action-btn"><i class="far fa-share-square"></i> Share</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- <div class="sidebar-right">
+        <h6 class="text-muted">Sponsored</h6>
+        <div class="fb-card mb-3 text-center">Ad Space</div>
+        <hr>
+        <h6 class="text-muted">Contacts</h6>
+        <div class="nav-link-custom"><div class="user-img me-2 bg-success" style="width:30px; height:30px;"></div> Bilal Khan</div>
+        <div class="nav-link-custom"><div class="user-img me-2 bg-warning" style="width:30px; height:30px;"></div> Sara Ahmed</div>
+        <div class="nav-link-custom"><div class="user-img me-2 bg-info" style="width:30px; height:30px;"></div> Usman Malik</div>
+    </div> -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
